@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>購物車｜Lueur 微光</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=LXGW+WenKai+TC&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/cart.css">
+</head>
+
+<body id="top">
+
+    <script src="components/nav.js" data-root="../" data-current="cart.html"></script>
+
+
+    <main>
+
+        <div class="page-title">
+            <h1>購物車</h1>
+            <p>Your Cart</p>
+        </div>
+
+        <div class="shop" id="cart-area">
+
+            <div class="shop-left">
+
+                <div class="free-ship">
+                    <p id="free-text"></p>
+                    <div class="bar">
+                        <div id="bar-fill"><span class="flame"></span></div>
+                    </div>
+                </div>
+
+                <div id="cart-list"></div>
+
+                <a href="products.html">← 繼續選購</a>
+
+            </div>
+
+            <div class="summary">
+                <h2>訂單摘要</h2>
+                <p class="row">商品小計 <span id="subtotal"></span></p>
+                <p class="row">運費 <span>結帳時計算</span></p>
+                <a href="checkout.html" class="btn brown">前往結帳</a>
+            </div>
+
+        </div>
+
+        <div class="message" id="empty-area">
+            <h2>購物車是空的</h2>
+            <p>挑一款喜歡的香氣吧。</p>
+        </div>
+
+        <div class="more">
+            <h2>也許你也喜歡</h2>
+            <div class="more-list" id="more-list"></div>
+        </div>
+
+    </main>
+
+    <script src="components/footer.js"></script>
+
+    <script src="../assets/js/home.js"></script>
+    <script src="../assets/js/cart.js"></script>
+</body>
+
+</html>

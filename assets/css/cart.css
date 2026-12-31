@@ -1,0 +1,284 @@
+/* 購物車及結帳頁面 */
+
+.page-title {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.page-title h1 {
+    font-family: "LXGW WenKai TC", serif;
+    font-size: 42px;
+    font-weight: normal;
+    letter-spacing: 8px;
+}
+
+.page-title p {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 22px;
+    font-style: italic;
+    color: #876c54;
+}
+
+/* 左右兩欄 */
+
+.shop {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    margin-bottom: 70px;
+}
+
+.shop-left {
+    flex: 1;
+    min-width: 0;
+}
+
+.summary {
+    width: 340px;
+    background-color: #f5ebe0;
+    border-radius: 8px;
+    padding: 30px;
+}
+
+.summary h2 {
+    margin-bottom: 20px;
+    letter-spacing: 3px;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.total {
+    border-top: 1px solid #d7c3af;
+    padding-top: 14px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.summary .btn {
+    display: block;
+    width: 100%;
+    border: none;
+    margin: 20px 0 15px;
+}
+
+/* 免運進度條 */
+
+.free-ship {
+    background-color: #bdc5ac;
+    border-radius: 8px;
+    padding: 20px 28px 25px;
+}
+
+.free-ship p {
+    font-family: "LXGW WenKai TC", serif;
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.bar {
+    height: 4px;
+    background-color: #fffaf5;
+}
+
+#bar-fill {
+    position: relative;
+    height: 100%;
+    background-color: #624631;
+}
+
+.flame {
+    position: absolute;
+    right: -8px;
+    bottom: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 50% 0 50% 50%;
+    background-color: #f4b44f;
+    box-shadow: 0 0 12px 4px #ffe2a0;
+    transform: rotate(-45deg);
+}
+
+/* 購物車商品 */
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 22px 0;
+    border-bottom: 1px solid #d7c3af;
+}
+
+#cart-list {
+    margin-bottom: 25px;
+}
+
+.cart-item img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.item-info {
+    flex: 1;
+}
+
+.qty {
+    display: flex;
+    align-items: center;
+    border: 1px solid #795438;
+    border-radius: 5px;
+}
+
+.qty button, .remove {
+    background: none;
+    border: none;
+    color: #493629;
+}
+
+.qty button {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+}
+
+.qty span {
+    width: 30px;
+    text-align: center;
+}
+
+.remove {
+    text-decoration: underline;
+}
+
+/* 推薦商品 */
+
+.more {
+    margin-bottom: 70px;
+}
+
+.more h2 {
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.more-list {
+    display: flex;
+    gap: 2%;
+}
+
+.more-card {
+    width: 32%;
+}
+
+.more-card h3 {
+    margin-top: 15px;
+}
+
+.more-card .btn {
+    border: none;
+    margin-top: 12px;
+    padding: 10px 20px;
+    font-size: 14px;
+}
+
+/* 結帳表單 */
+
+.shop-left h2 {
+    border-bottom: 1px solid #d7c3af;
+    padding-bottom: 10px;
+    margin: 35px 0 20px;
+    letter-spacing: 3px;
+}
+
+.shop-left h2:first-child {
+    margin-top: 0;
+}
+
+#name, #phone, #email, #address,
+#card-number, #card-date, #card-code, #note {
+    display: block;
+    width: 100%;
+    margin: 6px 0 18px;
+    padding: 12px;
+    border: 1px solid #bda58b;
+    border-radius: 5px;
+    background-color: #fffaf5;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 22px;
+}
+
+.hint {
+    background-color: #bdc5ac;
+    border-radius: 5px;
+    padding: 10px 15px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+/* 提示訊息（預設不顯示） */
+
+.message {
+    display: none;
+    text-align: center;
+    background-color: #f5ebe0;
+    border-radius: 8px;
+    padding: 50px 20px;
+    margin-bottom: 60px;
+}
+
+.message p {
+    margin-top: 15px;
+}
+
+.message .btn {
+    margin-top: 25px;
+}
+
+/* 手機版面 */
+
+@media screen and (max-width: 900px) {
+
+    .shop {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .summary {
+        width: 100%;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .cart-item img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .item-info {
+        flex-basis: 60%;
+    }
+
+    .more-list {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .more-card {
+        width: 100%;
+    }
+}

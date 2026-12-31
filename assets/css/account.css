@@ -1,0 +1,258 @@
+/* 會員中心樣式（搭配 style.css） */
+
+main {
+    margin-top: 30px;
+    margin-bottom: 70px;
+}
+
+.nav-right .current {
+    color: #795438;
+    border-bottom: 2px solid #795438;
+}
+
+/* 尚未登入 */
+
+.guest {
+    background-color: #f5ebe0;
+    border-radius: 8px;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.guest p {
+    margin: 15px 0 30px;
+}
+
+.guest .btn {
+    border: none;
+    margin: 0 8px 10px;
+}
+
+/* 橫幅：左邊文字、右邊照片 */
+
+.hero {
+    display: flex;
+    align-items: center;
+    height: 360px;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-text {
+    position: relative;
+    width: 48%;
+    text-align: center;
+    color: white;
+    letter-spacing: 3px;
+}
+
+.hero-english {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    font-style: italic;
+}
+
+.hero h1 {
+    font-size: 36px;
+    font-weight: 500;
+    margin: 10px 0 15px;
+}
+
+/* 左側選單 + 右側內容 */
+
+.account {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.menu {
+    width: 220px;
+    background-color: #dec4a9;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.tab {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    background: none;
+    color: #493629;
+    font-size: 17px;
+    letter-spacing: 3px;
+}
+
+.tab:hover {
+    background-color: #ecddcd;
+}
+
+.tab.active {
+    background-color: #795438;
+    color: white;
+}
+
+.content {
+    flex: 1;
+    background-color: #f5ebe0;
+    border-radius: 8px;
+    padding: 40px 5%;
+}
+
+.content h2 {
+    letter-spacing: 4px;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #dec4a9;
+}
+
+/* 表單 */
+
+.page label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.page input,
+.page select,
+.page textarea {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #bda58b;
+    border-radius: 5px;
+    background-color: #fffaf5;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.page .btn {
+    border: none;
+}
+
+.message {
+    margin-top: 15px;
+    color: #795438;
+}
+
+/* 訂單 */
+
+.order {
+    background-color: #fffaf5;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+    line-height: 2;
+}
+
+/* 評價 */
+
+#reviewList {
+    margin-bottom: 30px;
+}
+
+#reviewList p {
+    margin-bottom: 15px;
+}
+
+.page h3 {
+    margin-bottom: 10px;
+}
+
+.stars {
+    color: #b58b65;
+    font-size: 22px;
+    letter-spacing: 3px;
+}
+
+.review-text {
+    overflow-wrap: anywhere;
+}
+
+.text-button {
+    border: none;
+    background: none;
+    color: #795438;
+    text-decoration: underline;
+}
+
+/* 收藏 */
+
+.favorites {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2%;
+    min-height: 0;
+    padding-bottom: 0;
+}
+
+.favorite {
+    width: 32%;
+    margin-bottom: 25px;
+    line-height: 2;
+}
+
+.favorite img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+
+/* 手機版面 */
+
+@media screen and (max-width: 900px) {
+
+    .hero {
+        height: 240px;
+    }
+
+    .hero img {
+        object-position: 80% center;
+    }
+
+    .hero-text {
+        width: 100%;
+        height: 100%;
+        padding-top: 50px;
+        background-color: rgba(30, 20, 10, 0.5);
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .account {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .menu {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .tab {
+        width: 33%;
+        padding: 10px 0;
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+    .favorite {
+        width: 49%;
+    }
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品細節｜Lueur 微光</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/shop.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=LXGW+WenKai+TC&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body id="top">
+
+    <script src="components/nav.js" data-root="../" data-current="products.html"></script>
+
+
+    <main>
+
+        <a href="products.html" class="back">← 回商品選購</a>
+
+        <section class="detail">
+            <div class="detail-image">
+                <img id="detailImg" src="../assets/images/1.webp" alt="月落枕邊">
+            </div>
+
+            <div class="detail-text">
+                <h2 id="detailName">月落枕邊</h2>
+                <p id="detailEnglish" class="product-english">Moonlit Dreams</p>
+                <p id="detailDescription">月光落在枕邊，晚風吹散白日未完的思緒。</p>
+
+                <table>
+                    <tr><th>香調</th><td id="detailScent">薰衣草 × 洋甘菊</td></tr>
+                    <tr><th>容量</th><td>150g</td></tr>
+                    <tr><th>價格</th><td>NT$ 580</td></tr>
+                </table>
+
+                <div class="quantity">
+                    <span>數量</span>
+                    <button onclick="changeQuantity(-1)" aria-label="減少數量">－</button>
+                    <span id="quantity">1</span>
+                    <button onclick="changeQuantity(1)" aria-label="增加數量">＋</button>
+                </div>
+
+                <p class="total">小計：NT$ <span id="total">580</span></p>
+
+                <button class="btn brown" onclick="addCart()">加入購物車</button>
+
+                <h3>使用提醒</h3>
+                <ul>
+                    <li>燃燒時請放在平穩、耐熱的地方。</li>
+                    <li>遠離窗簾等易燃物，並避開兒童與寵物。</li>
+                    <li>離開房間或睡覺前請熄滅蠟燭。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="review-area">
+            <h2>商品評分</h2>
+            <p class="average">
+                <span id="averageStars"></span>
+                <span id="averageText"></span>
+            </p>
+
+            <h2>商品評論</h2>
+            <div id="reviewList"></div>
+
+            <h3>撰寫評論</h3>
+            <label for="reviewName">暱稱</label>
+            <input type="text" id="reviewName" maxlength="20">
+
+            <label for="reviewScore">評分</label>
+            <select id="reviewScore">
+                <option value="">請選擇</option>
+                <option value="5">★★★★★（5 分）</option>
+                <option value="4">★★★★☆（4 分）</option>
+                <option value="3">★★★☆☆（3 分）</option>
+                <option value="2">★★☆☆☆（2 分）</option>
+                <option value="1">★☆☆☆☆（1 分）</option>
+            </select>
+
+            <label for="reviewText">評論內容</label>
+            <textarea id="reviewText" rows="4" maxlength="200"></textarea>
+
+            <button class="btn brown" onclick="addReview()">送出評論</button>
+        </section>
+
+    </main>
+
+    <script src="components/footer.js"></script>
+
+    <script src="../assets/js/home.js"></script>
+    <script src="../assets/js/cart.js"></script>
+    <script src="../assets/js/shop.js"></script>
+    <script src="../assets/js/reviews.js"></script>
+</body>
+</html>

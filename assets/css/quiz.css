@@ -1,0 +1,274 @@
+[hidden] {
+    display: none !important;
+}
+
+nav a.current {
+    color: #788064;
+}
+
+.quiz-label {
+    font-family: "Cormorant Garamond", "Noto Serif TC", serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: #795438;
+}
+
+.quiz-start {
+    display: flex;
+    margin: 30px 0 60px;
+    background-color: #f5ebe0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.quiz-start-image {
+    width: 55%;
+}
+
+.quiz-start-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    object-fit: cover;
+}
+
+.quiz-start-text {
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 50px 5%;
+}
+
+.quiz-start-text h1 {
+    font-size: 46px;
+    font-weight: 500;
+    letter-spacing: 8px;
+    margin: 10px 0 20px;
+}
+
+.quiz-start-text h2 {
+    font-family: "LXGW WenKai TC", serif;
+    font-size: 23px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    line-height: 1.8;
+    color: #795438;
+}
+
+.quiz-start-text h2 + p {
+    font-size: 16px;
+    line-height: 2.2;
+    letter-spacing: 1px;
+    margin: 20px 0 35px;
+}
+
+.quiz-question {
+    margin: 30px 0 60px;
+    background-color: #bdc5ac;
+    border-radius: 10px;
+    padding: 45px 6%;
+    text-align: center;
+}
+
+.progress {
+    max-width: 420px;
+    height: 6px;
+    margin: 15px auto 35px;
+    background-color: #f5ebe0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: #795438;
+    transition: width 0.4s;
+}
+
+.quiz-question h2 {
+    font-family: "LXGW WenKai TC", serif;
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+}
+
+.option-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.option {
+    min-height: 120px;
+    padding: 22px 15px;
+    background-color: #fff8ef;
+    border: none;
+    border-radius: 8px;
+    color: #493629;
+    font-size: 19px;
+    letter-spacing: 2px;
+    line-height: 1.6;
+}
+
+.option small {
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    color: #817264;
+}
+
+.option:hover {
+    background-color: #ecddcd;
+}
+
+.back-button {
+    margin-top: 30px;
+    background: none;
+    border: none;
+    color: #493629;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.back-button:hover {
+    color: #795438;
+    text-decoration: underline;
+}
+
+.quiz-result {
+    margin: 30px 0 60px;
+}
+
+.quiz-question .btn,
+.quiz-start .btn {
+    border: none;
+}
+
+.quiz-result > .quiz-label {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.result-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.result-image {
+    width: 55%;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.result-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+}
+
+
+.result-text {
+    width: 40%;
+    text-align: center;
+}
+
+.result-text h2 {
+    font-size: 42px;
+    font-weight: 500;
+    letter-spacing: 8px;
+}
+
+.result-english {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 28px;
+    font-style: italic;
+    color: #795438;
+}
+
+.result-scent {
+    font-size: 21px;
+    letter-spacing: 4px;
+    margin: 20px 0;
+}
+
+.result-description {
+    font-family: "LXGW WenKai TC", serif;
+    font-size: 19px;
+    line-height: 1.8;
+    letter-spacing: 2px;
+}
+
+.result-tags {
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #817264;
+    margin-top: 12px;
+}
+
+.result-price {
+    font-size: 20px;
+    color: #795438;
+    margin: 20px 0;
+}
+
+.result-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}
+
+@media screen and (max-width: 900px) {
+
+    .quiz-start,
+    .result-content {
+        flex-direction: column;
+    }
+
+    .quiz-start-image,
+    .quiz-start-text,
+    .result-image,
+    .result-text {
+        width: 100%;
+    }
+
+    .quiz-start-image img {
+        height: 260px;
+        min-height: 0;
+    }
+
+    .quiz-start-text {
+        padding: 35px 7%;
+    }
+
+    .result-text {
+        margin-top: 25px;
+    }
+
+    .quiz-question {
+        padding: 30px 4%;
+    }
+
+    .quiz-question h2 {
+        font-size: 23px;
+    }
+
+    .option-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .option {
+        font-size: 16px;
+        letter-spacing: 1px;
+        padding: 16px 8px;
+    }
+
+}

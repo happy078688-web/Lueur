@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>客製香氛蠟燭｜Lueur 微光</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/custom.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=LXGW+WenKai+TC&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body id="top">
+
+    <script src="components/nav.js" data-root="../" data-current="custom.html"></script>
+
+
+    <main>
+
+        <section class="custom-area">
+
+            <div class="left-preview">
+                <div class="img-box">
+                    <img id="cup" src="../assets/images/frosted.png" alt="霧面玻璃">
+                    <span id="words">Dear Luna</span>
+                </div>
+
+                <p id="summary"></p>
+
+                <div class="price-box">
+                    <span>預估價格</span>
+                    <span class="price-num">NT$ <span id="totalPrice">680</span></span>
+                </div>
+            </div>
+
+            <div class="right-form">
+                <h2>客製你的蠟燭</h2>
+
+                <div class="step">
+                    <p>1. 客製標籤文字</p>
+                    <input type="text" class="form-input" id="message" maxlength="14" value="Dear Luna" placeholder="例如 For You" oninput="showText()">
+                    <p class="label-note">限英文、數字、空格和半形標點　<span id="letterCount"></span></p>
+                    <p id="hint" role="status"></p>
+                    <div class="btn-row" id="fontGroup">
+                        <button class="option-btn selected" onclick="selectOption(this); changeFont(0)">經典襯線</button>
+                        <button class="option-btn" onclick="selectOption(this); changeFont(1)">打字機</button>
+                        <button class="option-btn" onclick="selectOption(this); changeFont(2)">斜體</button>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <p>2. 燭杯</p>
+                    <div class="btn-row" id="group3">
+                        <button class="option-btn selected" data-price="0" onclick="selectOption(this); changeCup(0)">霧面玻璃</button>
+                        <button class="option-btn" data-price="40" onclick="selectOption(this); changeCup(1)">琥珀玻璃 (+40)</button>
+                        <button class="option-btn" data-price="120" onclick="selectOption(this); changeCup(2)">陶瓷杯 (+120)</button>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <p>3. 主香調</p>
+                    <div class="btn-row" id="group1">
+                        <button class="option-btn selected" data-price="0" data-info="花香調 Floral｜香氣：薰衣草、洋甘菊、玫瑰｜對應商品：月落枕邊、暮色玫瑰"
+                            onclick="selectOption(this)" onmouseover="showInfo(this)" onmouseout="resetInfo(this)"
+                            onfocus="showInfo(this)" onblur="resetInfo(this)">花香調</button>
+                        <button class="option-btn" data-price="0" data-info="柑橘調 Citrus｜香氣：柑橘｜對應商品：晨光初沏"
+                            onclick="selectOption(this)" onmouseover="showInfo(this)" onmouseout="resetInfo(this)"
+                            onfocus="showInfo(this)" onblur="resetInfo(this)">柑橘調</button>
+                        <button class="option-btn" data-price="0" data-info="茶香調 Tea｜香氣：綠茶、白茶｜對應商品：晨光初沏、浮光白茶"
+                            onclick="selectOption(this)" onmouseover="showInfo(this)" onmouseout="resetInfo(this)"
+                            onfocus="showInfo(this)" onblur="resetInfo(this)">茶香調</button>
+                        <button class="option-btn" data-price="0" data-info="木質調 Woody｜香氣：雪松、檀木｜對應商品：雨落深林"
+                            onclick="selectOption(this)" onmouseover="showInfo(this)" onmouseout="resetInfo(this)"
+                            onfocus="showInfo(this)" onblur="resetInfo(this)">木質調</button>
+                        <button class="option-btn" data-price="0" data-info="甜香調 Gourmand｜香氣：香草、奶茶｜對應商品：暖陽未央"
+                            onclick="selectOption(this)" onmouseover="showInfo(this)" onmouseout="resetInfo(this)"
+                            onfocus="showInfo(this)" onblur="resetInfo(this)">甜香調</button>
+                        <button class="option-btn" data-price="0" data-info="清新海洋調 Aquatic｜香氣：海鹽｜對應商品：浮光白茶"
+                            onclick="selectOption(this)" onmouseover="showInfo(this)" onmouseout="resetInfo(this)"
+                            onfocus="showInfo(this)" onblur="resetInfo(this)">清新海洋調</button>
+                    </div>
+                    <div class="info-box" id="group1Info"></div>
+                </div>
+
+                <div class="step">
+                    <p>4. 搭配香氣</p>
+                    <div class="btn-row" id="group2">
+                        <button class="option-btn selected" data-price="0" data-info="薰衣草 Lavender｜香氣特色：柔和、舒緩"
+                            onclick="selectOption(this)" onmouseover="showInfo(this)" onmouseout="resetInfo(this)"
+                            onfocus="showInfo(this)" onblur="resetInfo(this)">薰衣草</button>
+                        <button class="option-btn" data-price="0" data-info="洋甘菊 Chamomile｜香氣特色：溫柔、安定"
+                            onclick="selectOption(this)" onmouseover="showInfo(this)" onmouseout="resetInfo(this)"
+                            onfocus="showInfo(this)" onblur="resetInfo(this)">洋甘菊</button>
+                        <button class="option-btn" data-price="0" data-info="柑橘 Citrus｜香氣特色：明亮、清新"
+                            onclick="selectOption(this)" onmouseover="showInfo(this)" onmouseout="resetInfo(this)"
+                            onfocus="showInfo(this)" onblur="resetInfo(this)">柑橘</button>
+                        <button class="option-btn" data-price="0" data-info="綠茶 Green Tea｜香氣特色：清雅、淡淡茶韻"
+                            onclick="selectOption(this)" onmouseover="showInfo(this)" onmouseout="resetInfo(this)"
+                            onfocus="showInfo(this)" onblur="resetInfo(this)">綠茶</button>
+                        <button class="option-btn" data-price="0" data-info="雪松 Cedarwood｜香氣特色：沉穩、木質"
+                            onclick="selectOption(this)" onmouseover="showInfo(this)" onmouseout="resetInfo(this)"
+                            onfocus="showInfo(this)" onblur="resetInfo(this)">雪松</button>
+                        <button class="option-btn" data-price="0" data-info="檀木 Sandalwood｜香氣特色：溫暖、醇厚"
+                            onclick="selectOption(this)" onmouseover="showInfo(this)" onmouseout="resetInfo(this)"
+                            onfocus="showInfo(this)" onblur="resetInfo(this)">檀木</button>
+                        <button class="option-btn" data-price="0" data-info="玫瑰 Rose｜香氣特色：浪漫、優雅"
+                            onclick="selectOption(this)" onmouseover="showInfo(this)" onmouseout="resetInfo(this)"
+                            onfocus="showInfo(this)" onblur="resetInfo(this)">玫瑰</button>
+                        <button class="option-btn" data-price="0" data-info="白麝香 White Musk｜香氣特色：乾淨、柔和"
+                            onclick="selectOption(this)" onmouseover="showInfo(this)" onmouseout="resetInfo(this)"
+                            onfocus="showInfo(this)" onblur="resetInfo(this)">白麝香</button>
+                        <button class="option-btn" data-price="0" data-info="香草 Vanilla｜香氣特色：溫暖、甜美"
+                            onclick="selectOption(this)" onmouseover="showInfo(this)" onmouseout="resetInfo(this)"
+                            onfocus="showInfo(this)" onblur="resetInfo(this)">香草</button>
+                        <button class="option-btn" data-price="0" data-info="奶茶 Milk Tea｜香氣特色：濃郁、柔甜"
+                            onclick="selectOption(this)" onmouseover="showInfo(this)" onmouseout="resetInfo(this)"
+                            onfocus="showInfo(this)" onblur="resetInfo(this)">奶茶</button>
+                        <button class="option-btn" data-price="0" data-info="海鹽 Sea Salt｜香氣特色：清爽、自然"
+                            onclick="selectOption(this)" onmouseover="showInfo(this)" onmouseout="resetInfo(this)"
+                            onfocus="showInfo(this)" onblur="resetInfo(this)">海鹽</button>
+                        <button class="option-btn" data-price="0" data-info="白茶 White Tea｜香氣特色：淡雅、清透"
+                            onclick="selectOption(this)" onmouseover="showInfo(this)" onmouseout="resetInfo(this)"
+                            onfocus="showInfo(this)" onblur="resetInfo(this)">白茶</button>
+                    </div>
+                    <div class="info-box" id="group2Info"></div>
+                </div>
+
+                <div class="step">
+                    <p>5. 容量</p>
+                    <div class="btn-row" id="group5">
+                        <button class="option-btn selected" data-price="680" onclick="selectOption(this)">80g</button>
+                        <button class="option-btn" data-price="980" onclick="selectOption(this)">150g</button>
+                        <button class="option-btn" data-price="1380" onclick="selectOption(this)">250g</button>
+                    </div>
+                </div>
+
+                <div class="submit-row">
+                    <button class="btn green" onclick="saveWork()">儲存作品</button>
+                    <button class="btn brown" onclick="addCart()">加入購物車</button>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="compare">
+            <h2>六款現成商品香氣對照</h2>
+            <table>
+                <tr><th>商品名稱</th><th>英文名稱</th><th>主香調</th><th>香氣組合</th></tr>
+                <tr><td>01｜月落枕邊</td><td>Moonlit Dreams</td><td>花香調</td><td>薰衣草 × 洋甘菊</td></tr>
+                <tr><td>02｜晨光初沏</td><td>Morning Brew</td><td>柑橘調</td><td>柑橘 × 綠茶</td></tr>
+                <tr><td>03｜雨落深林</td><td>After the Rain</td><td>木質調</td><td>雪松 × 檀木</td></tr>
+                <tr><td>04｜暮色玫瑰</td><td>Blush at Dusk</td><td>花香調</td><td>玫瑰 × 白麝香</td></tr>
+                <tr><td>05｜暖陽未央</td><td>Golden Afternoon</td><td>甜香調</td><td>香草 × 奶茶</td></tr>
+                <tr><td>06｜浮光白茶</td><td>Sea of Light</td><td>茶香調</td><td>海鹽 × 白茶</td></tr>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="components/footer.js"></script>
+
+    <script src="../assets/js/home.js"></script>
+    <script src="../assets/js/cart.js"></script>
+    <script src="../assets/js/custom.js"></script>
+</body>
+</html>

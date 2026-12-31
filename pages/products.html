@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品選購｜Lueur 微光</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/shop.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=LXGW+WenKai+TC&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body id="top">
+
+    <script src="components/nav.js" data-root="../" data-current="products.html"></script>
+
+
+    <main>
+
+        <section class="products">
+            <div class="section-title">
+                <h2>商品選購</h2>
+                <a href="#price">查看價目表 ↓</a>
+            </div>
+            <div class="product-list shop-list">
+                <div class="product-card">
+                    <div class="product-image">
+                        <a href="product.html?id=1">
+                            <img src="../assets/images/1.webp" alt="月落枕邊">
+                        </a>
+                        <button class="heart" value="1" onclick="favorite(1)" aria-label="收藏月落枕邊">♡</button>
+                    </div>
+                    <div class="product-info">
+                        <h3>月落枕邊</h3>
+                        <span>NT$ 580</span>
+                    </div>
+                    <p class="product-english">Moonlit Dreams</p>
+                    <p class="product-scent">薰衣草 × 洋甘菊｜150g</p>
+                    <p class="card-score" id="score1"></p>
+                    <a href="product.html?id=1" class="btn brown">查看商品細節</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <a href="product.html?id=2">
+                            <img src="../assets/images/2.png" alt="晨光初沏">
+                        </a>
+                        <button class="heart" value="2" onclick="favorite(2)" aria-label="收藏晨光初沏">♡</button>
+                    </div>
+                    <div class="product-info">
+                        <h3>晨光初沏</h3>
+                        <span>NT$ 580</span>
+                    </div>
+                    <p class="product-english">Morning Brew</p>
+                    <p class="product-scent">柑橘 × 綠茶｜150g</p>
+                    <p class="card-score" id="score2"></p>
+                    <a href="product.html?id=2" class="btn brown">查看商品細節</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <a href="product.html?id=3">
+                            <img src="../assets/images/3.png" alt="雨落深林">
+                        </a>
+                        <button class="heart" value="3" onclick="favorite(3)" aria-label="收藏雨落深林">♡</button>
+                    </div>
+                    <div class="product-info">
+                        <h3>雨落深林</h3>
+                        <span>NT$ 580</span>
+                    </div>
+                    <p class="product-english">After the Rain</p>
+                    <p class="product-scent">雪松 × 檀木｜150g</p>
+                    <p class="card-score" id="score3"></p>
+                    <a href="product.html?id=3" class="btn brown">查看商品細節</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <a href="product.html?id=4">
+                            <img src="../assets/images/4.png" alt="暮色玫瑰">
+                        </a>
+                        <button class="heart" value="4" onclick="favorite(4)" aria-label="收藏暮色玫瑰">♡</button>
+                    </div>
+                    <div class="product-info">
+                        <h3>暮色玫瑰</h3>
+                        <span>NT$ 580</span>
+                    </div>
+                    <p class="product-english">Blush at Dusk</p>
+                    <p class="product-scent">玫瑰 × 白麝香｜150g</p>
+                    <p class="card-score" id="score4"></p>
+                    <a href="product.html?id=4" class="btn brown">查看商品細節</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <a href="product.html?id=5">
+                            <img src="../assets/images/5.png" alt="暖陽未央">
+                        </a>
+                        <button class="heart" value="5" onclick="favorite(5)" aria-label="收藏暖陽未央">♡</button>
+                    </div>
+                    <div class="product-info">
+                        <h3>暖陽未央</h3>
+                        <span>NT$ 580</span>
+                    </div>
+                    <p class="product-english">Golden Afternoon</p>
+                    <p class="product-scent">香草 × 奶茶｜150g</p>
+                    <p class="card-score" id="score5"></p>
+                    <a href="product.html?id=5" class="btn brown">查看商品細節</a>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <a href="product.html?id=6">
+                            <img src="../assets/images/6.png" alt="浮光白茶">
+                        </a>
+                        <button class="heart" value="6" onclick="favorite(6)" aria-label="收藏浮光白茶">♡</button>
+                    </div>
+                    <div class="product-info">
+                        <h3>浮光白茶</h3>
+                        <span>NT$ 580</span>
+                    </div>
+                    <p class="product-english">Sea of Light</p>
+                    <p class="product-scent">海鹽 × 白茶｜150g</p>
+                    <p class="card-score" id="score6"></p>
+                    <a href="product.html?id=6" class="btn brown">查看商品細節</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="price" id="price">
+            <div class="section-title">
+                <h2>價目表</h2>
+            </div>
+            <table>
+                <tr>
+                    <th>商品名稱</th>
+                    <th>香調</th>
+                    <th>容量</th>
+                    <th>價格</th>
+                </tr>
+                <tr>
+                    <td><a href="product.html?id=1">月落枕邊</a></td>
+                    <td>薰衣草 × 洋甘菊</td>
+                    <td>150g</td>
+                    <td>NT$ 580</td>
+                </tr>
+                <tr>
+                    <td><a href="product.html?id=2">晨光初沏</a></td>
+                    <td>柑橘 × 綠茶</td>
+                    <td>150g</td>
+                    <td>NT$ 580</td>
+                </tr>
+                <tr>
+                    <td><a href="product.html?id=3">雨落深林</a></td>
+                    <td>雪松 × 檀木</td>
+                    <td>150g</td>
+                    <td>NT$ 580</td>
+                </tr>
+                <tr>
+                    <td><a href="product.html?id=4">暮色玫瑰</a></td>
+                    <td>玫瑰 × 白麝香</td>
+                    <td>150g</td>
+                    <td>NT$ 580</td>
+                </tr>
+                <tr>
+                    <td><a href="product.html?id=5">暖陽未央</a></td>
+                    <td>香草 × 奶茶</td>
+                    <td>150g</td>
+                    <td>NT$ 580</td>
+                </tr>
+                <tr>
+                    <td><a href="product.html?id=6">浮光白茶</a></td>
+                    <td>海鹽 × 白茶</td>
+                    <td>150g</td>
+                    <td>NT$ 580</td>
+                </tr>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="components/footer.js"></script>
+
+    <script src="../assets/js/home.js"></script>
+    <script src="../assets/js/cart.js"></script>
+    <script src="../assets/js/reviews.js"></script>
+</body>
+</html>

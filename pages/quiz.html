@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>香氛測驗｜Lueur 微光</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/quiz.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=LXGW+WenKai+TC&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body id="top">
+
+    <script src="components/nav.js" data-root="../" data-current="quiz.html"></script>
+
+
+    <main>
+
+        <section class="quiz-start" id="startScreen">
+
+            <div class="quiz-start-image">
+                <img src="../assets/images/1.webp" alt="月光下的香氛蠟燭">
+            </div>
+
+            <div class="quiz-start-text">
+
+                <p class="quiz-label">SCENT QUIZ</p>
+
+                <h1>香氛測驗</h1>
+
+                <h2>循著香氣，尋找與你相似的片刻。</h2>
+
+                <p>
+                    隔著螢幕聞不到香味也沒關係。
+                    回答五個生活裡的小問題，
+                    讓我們為你找到適合的那一盞微光。
+                </p>
+
+                <button class="btn green" onclick="startQuiz()">
+                    開始測驗 →
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="quiz-question" id="questionScreen" hidden>
+
+            <p class="quiz-label" id="questionNumber"></p>
+
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <h2 id="questionTitle"></h2>
+
+            <div class="option-list" id="optionList"></div>
+
+            <button class="back-button" id="backButton" onclick="lastQuestion()">
+                ← 上一題
+            </button>
+
+        </section>
+
+        <section class="quiz-result" id="resultScreen" hidden>
+
+            <p class="quiz-label">與你相似的香氣</p>
+
+            <div class="result-content">
+
+                <div class="result-image">
+                    <img id="resultImage" src="../assets/images/1.webp" alt="">
+                </div>
+
+                <div class="result-text">
+
+                    <h2 id="resultTitle"></h2>
+
+                    <p class="result-english" id="resultEnglish"></p>
+
+                    <p class="result-scent" id="resultScent"></p>
+
+                    <p class="result-description" id="resultDescription"></p>
+
+                    <p class="result-tags" id="resultTags"></p>
+
+                    <p class="result-price">NT$ 580</p>
+
+                    <div class="result-buttons">
+                        <a href="#" class="btn brown" id="productLink">選購這款香氛</a>
+                    </div>
+
+                    <button class="back-button" onclick="startQuiz()">
+                        ↻ 重新測驗
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="components/footer.js"></script>
+
+    <script src="../assets/js/home.js"></script>
+    <script src="../assets/js/cart.js"></script>
+    <script src="../assets/js/quiz.js"></script>
+</body>
+
+</html>

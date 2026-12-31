@@ -1,0 +1,900 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #ecddcd;
+    color: #493629;
+    font-family: "Noto Serif TC", serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #dec4a9;
+    padding: 10px 5%;
+}
+
+.logo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: contain;
+}
+
+nav {
+    display: flex;
+    gap: 40px;
+}
+
+nav a {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+nav span {
+    display: block;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 17px;
+    margin-top: 5px;
+}
+
+nav a:hover,
+.nav-right a:hover,
+.search-btn:hover {
+    color: #788064;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-right a,
+.search-btn {
+    font-size: 16px;
+}
+
+.search-btn {
+    background: none;
+    border: none;
+    color: #493629;
+}
+
+#search-box {
+    display: none;
+    background-color: #f5ebe0;
+    padding: 30px 8%;
+}
+
+.search-area {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+#search-input {
+    width: 450px;
+    max-width: 65%;
+    min-width: 0;
+    padding: 12px 18px;
+    border: 1px solid #bda58b;
+    border-radius: 5px;
+    background-color: #fffaf5;
+    font-family: inherit;
+    font-size: 16px;
+    color: #493629;
+}
+
+#search-input:focus {
+    outline: 1px solid #795438;
+}
+
+.search-area button {
+    background-color: #795438;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.search-area button:hover {
+    background-color: #5f402b;
+}
+
+#search-result {
+    max-width: 650px;
+    margin: 20px auto 0;
+}
+
+.search-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    border-bottom: 1px solid #d7c3af;
+}
+
+.search-item:hover {
+    background-color: #ecddcd;
+}
+
+.search-item img {
+    width: 90px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.search-item h3 {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.search-item p {
+    font-size: 14px;
+    color: #817264;
+}
+
+.search-item span {
+    margin-left: auto;
+    color: #795438;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.no-result {
+    text-align: center;
+    padding: 20px;
+    color: #795438;
+    letter-spacing: 2px;
+}
+
+main {
+    width: 88%;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 35px;
+    border-radius: 6px;
+    color: white;
+    font-size: 17px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.brown {
+    background-color: #795438;
+}
+
+.green {
+    background-color: #59664b;
+}
+
+.brown:hover {
+    background-color: #5f402b;
+}
+
+.green:hover {
+    background-color: #414e37;
+}
+
+.banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    aspect-ratio: 1859 / 846;
+    margin-top: 30px;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #dfcbb5;
+}
+
+.banner img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.banner-text {
+    position: relative;
+    width: 48%;
+    padding: 30px 4% 65px;
+    text-align: center;
+    color: white;
+}
+
+.banner-text h1 {
+    font-size: 46px;
+    font-weight: 500;
+    letter-spacing: 8px;
+}
+
+#english {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 33px;
+    font-style: italic;
+    letter-spacing: 3px;
+    margin-top: 8px;
+    color: #f5e6d5;
+}
+
+#scent {
+    font-size: 19px;
+    letter-spacing: 3px;
+    margin-top: 25px;
+}
+
+#description {
+    font-family: "LXGW WenKai TC", serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+    margin-top: 18px;
+    color: #fff8ef;
+}
+
+.banner-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.banner-buttons .btn {
+    padding: 13px 25px;
+    font-size: 16px;
+}
+
+.prev,
+.next {
+    position: absolute;
+    top: 45%;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    padding: 10px;
+}
+
+.prev {
+    left: 1%;
+}
+
+.next {
+    right: 1%;
+}
+
+.prev:hover,
+.next:hover {
+    color: #dec4a9;
+}
+
+.dots {
+    position: absolute;
+    bottom: 25px;
+    left: 0;
+    width: 48%;
+    text-align: center;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: none;
+    background-color: white;
+    margin: 0 6px;
+}
+
+.dot.active {
+    background-color: #b58b65;
+}
+
+.quiz {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #bdc5ac;
+    padding: 28px 5%;
+    margin-top: 35px;
+    border-radius: 8px;
+}
+
+.quiz p {
+    font-family: "LXGW WenKai TC", serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+}
+
+.products {
+    margin-top: 75px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 5px;
+}
+
+.section-title a {
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.section-title a:hover {
+    color: #788064;
+}
+
+.product-list {
+    display: flex;
+    justify-content: space-between;
+}
+
+.product-card {
+    width: 32%;
+}
+
+.product-image {
+    position: relative;
+}
+
+.product-image img {
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.heart {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background-color: #fff8ef;
+    color: #795438;
+    font-size: 25px;
+}
+
+.heart:hover {
+    background-color: #ecddcd;
+}
+
+.product-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+}
+
+.product-info h3 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.product-info span {
+    font-size: 18px;
+    color: #795438;
+}
+
+.product-english {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 21px;
+    font-style: italic;
+    letter-spacing: 2px;
+    margin-top: 5px;
+    color: #876c54;
+}
+
+.product-scent {
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin-top: 10px;
+    color: #817264;
+}
+
+.about {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 100px;
+    margin-bottom: 80px;
+}
+
+.about-image,
+.about-text {
+    width: 47%;
+}
+
+.about-image img {
+    width: 100%;
+    height: 430px;
+    object-fit: contain;
+    background-color: #f3ebe1;
+    border-radius: 8px;
+    display: block;
+}
+
+.about-text h2 {
+    font-family: "Cormorant Garamond", "Noto Serif TC", serif;
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.about-text h3 {
+    font-family: "LXGW WenKai TC", serif;
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    line-height: 1.7;
+    color: #795438;
+    margin-bottom: 25px;
+}
+
+.about-text p {
+    font-size: 17px;
+    line-height: 2.2;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.about-text .btn {
+    margin-top: 15px;
+}
+
+footer {
+    background-color: #624631;
+    color: #fff8ef;
+    padding: 65px 8% 30px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.footer-content h2 {
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 3px;
+}
+
+.footer-content h3 {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.footer-content p {
+    font-size: 15px;
+    color: #ebddcf;
+    line-height: 1.8;
+}
+
+.footer-content a:hover {
+    color: #d6bf9e;
+}
+
+.copyright {
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-top: 60px;
+    padding-top: 25px;
+    border-top: 1px solid #927661;
+}
+
+@media screen and (max-width: 1200px) {
+
+    nav {
+        gap: 18px;
+    }
+
+    nav a {
+        font-size: 16px;
+    }
+
+    nav span {
+        font-size: 15px;
+    }
+
+    .nav-right {
+        gap: 12px;
+    }
+
+    .nav-right a,
+    .search-btn {
+        font-size: 14px;
+    }
+
+    .logo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .banner-text h1 {
+        font-size: 35px;
+    }
+
+    #english {
+        font-size: 26px;
+    }
+
+    #scent {
+        font-size: 16px;
+        margin-top: 15px;
+    }
+
+    #description {
+        font-size: 16px;
+        margin-top: 12px;
+    }
+
+    .banner-buttons {
+        margin-top: 20px;
+        gap: 10px;
+    }
+
+    .banner-buttons .btn {
+        font-size: 14px;
+        padding: 10px 15px;
+    }
+
+}
+
+@media screen and (max-width: 900px) {
+
+    header {
+        flex-wrap: wrap;
+        padding: 10px 4%;
+    }
+
+    .logo {
+        width: 75px;
+        height: 75px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        margin: 15px 0;
+        gap: 0;
+    }
+
+    nav a {
+        font-size: 13px;
+        letter-spacing: 0;
+    }
+
+    nav span {
+        display: none;
+    }
+
+    .nav-right {
+        gap: 10px;
+    }
+
+    #search-box {
+        padding: 20px 4%;
+    }
+
+    .search-area {
+        gap: 6px;
+    }
+
+    .search-area button {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    #search-input {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .search-item {
+        gap: 10px;
+        padding: 10px 0;
+    }
+
+    .search-item img {
+        width: 65px;
+        height: 60px;
+    }
+
+    .search-item h3 {
+        font-size: 16px;
+    }
+
+    .search-item p {
+        font-size: 12px;
+    }
+
+    .search-item span {
+        font-size: 14px;
+    }
+
+    .btn {
+        padding: 10px 15px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .banner {
+        display: block;
+        aspect-ratio: auto;
+    }
+
+    .banner img {
+        position: relative;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .banner-text {
+        width: 100%;
+        padding: 25px 6% 65px;
+        color: #493629;
+    }
+
+    .banner-text h1 {
+        font-size: 32px;
+        letter-spacing: 5px;
+    }
+
+    #english {
+        font-size: 25px;
+        color: #876548;
+    }
+
+    #scent {
+        font-size: 16px;
+        letter-spacing: 2px;
+    }
+
+    #description {
+        font-size: 16px;
+        letter-spacing: 1px;
+        color: #795438;
+    }
+
+    .prev,
+    .next {
+        top: 15%;
+        font-size: 22px;
+    }
+
+    .dots {
+        width: 100%;
+        bottom: 20px;
+    }
+
+    .dot {
+        width: 10px;
+        height: 10px;
+        margin: 0 4px;
+    }
+
+    .quiz {
+        gap: 15px;
+    }
+
+    .quiz p {
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+
+    .section-title h2 {
+        font-size: 24px;
+    }
+
+    .section-title a {
+        font-size: 14px;
+    }
+
+    .product-list {
+        flex-direction: column;
+    }
+
+    .product-card {
+        width: 100%;
+        margin-bottom: 35px;
+    }
+
+    .about {
+        flex-direction: column;
+        margin-top: 50px;
+    }
+
+    .about-image,
+    .about-text {
+        width: 100%;
+    }
+
+    .about-image img {
+        height: 300px;
+    }
+
+    .about-text {
+        margin-top: 30px;
+    }
+
+    .about-text h2 {
+        font-size: 28px;
+    }
+
+    .about-text h3 {
+        font-size: 23px;
+    }
+
+    .about-text p {
+        font-size: 16px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 35px;
+    }
+
+    .copyright {
+        font-size: 12px;
+    }
+
+}
+
+header [aria-current] {
+    border-bottom: 1px solid #795438;
+}
+
+.search-row, .favorite-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.search-row .search-item {
+    flex: 1;
+    min-width: 0;
+}
+
+.save {
+    background: none;
+    border: none;
+    padding: 6px;
+    font-size: 26px;
+}
+
+.favorites {
+    min-height: 60vh;
+    padding-bottom: 70px;
+}
+
+.favorite-title, #empty {
+    text-align: center;
+    padding: 50px 0;
+}
+
+.favorite-title p {
+    font: italic 30px "Cormorant Garamond", serif;
+    color: #795438;
+    letter-spacing: 3px;
+}
+
+.favorite-title h1 {
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: 7px;
+    margin: 10px 0 18px;
+}
+
+.favorite-bar {
+    padding-bottom: 16px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid #c9ad91;
+}
+
+.favorite-bar a:hover {
+    color: #59664b;
+}
+
+#saved {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 35px 2%;
+}
+
+#saved .heart {
+    color: #ac4848;
+}
+
+#empty span {
+    font-size: 55px;
+    color: #956946;
+}
+
+#empty h2 {
+    font-size: 22px;
+    font-weight: 500;
+}
+
+#empty p {
+    margin: 14px 0 28px;
+}
+
+@media (max-width: 900px) {
+    .favorite-title, #empty {
+        padding: 30px 0;
+    }
+
+    #saved .product-card {
+        width: 49%;
+        margin: 0;
+    }
+
+    .search-row .search-item {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+    #saved .product-card {
+        width: 100%;
+    }
+}
+
+/* 導覽列的購物車數量 */
+#cart-count {
+    background-color: #795438;
+    color: white;
+    border-radius: 10px;
+    padding: 1px 7px;
+    font-size: 12px;
+}

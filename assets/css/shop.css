@@ -1,0 +1,189 @@
+/* 商品頁專用樣式，配色沿用首頁 style.css */
+
+/* 一排三個商品，放不下就換行 */
+.shop-list {
+    flex-wrap: wrap;
+    row-gap: 50px;
+}
+
+.shop-list .btn {
+    margin-top: 15px;
+}
+
+.price {
+    margin: 80px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #f5ebe0;
+}
+
+th,
+td {
+    padding: 14px;
+    border-bottom: 1px solid #d7c3af;
+    text-align: left;
+}
+
+th {
+    background-color: #dec4a9;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 30px;
+}
+
+.detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 30px 0 80px;
+}
+
+.detail-image,
+.detail-text {
+    width: 47%;
+}
+
+.detail-image img {
+    width: 100%;
+    border-radius: 8px;
+    display: block;
+}
+
+.detail-text h2 {
+    font-size: 34px;
+    letter-spacing: 5px;
+}
+
+.detail-text h3 {
+    margin: 35px 0 10px;
+}
+
+.detail-text p,
+.detail-text li {
+    line-height: 2;
+}
+
+.detail-text ul {
+    padding-left: 20px;
+}
+
+.detail-text table {
+    margin: 20px 0;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.quantity button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #bda58b;
+    border-radius: 5px;
+    background-color: #fff8ef;
+    color: #493629;
+}
+
+.total {
+    font-size: 22px;
+    color: #795438;
+    margin: 15px 0;
+}
+
+.detail-text .btn {
+    border: none;
+}
+
+/* 手機版：改成上下排列 */
+@media screen and (max-width: 900px) {
+
+    .detail {
+        flex-direction: column;
+    }
+
+    .detail-image,
+    .detail-text {
+        width: 100%;
+    }
+
+    .detail-text {
+        margin-top: 25px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+        font-size: 13px;
+    }
+}
+
+/* 商品評分與評論 */
+.card-score {
+    margin-top: 8px;
+    color: #a06f3f;
+}
+
+.review-area {
+    margin-bottom: 80px;
+}
+
+.review-area h2 {
+    letter-spacing: 4px;
+    margin: 30px 0 15px;
+}
+
+.review-area h3 {
+    margin-top: 35px;
+}
+
+.average {
+    font-size: 22px;
+}
+
+#averageStars,
+.review h4 {
+    color: #a06f3f;
+}
+
+.review {
+    background-color: #f5ebe0;
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+}
+
+.review p {
+    margin-top: 8px;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+
+.review-area label {
+    display: block;
+    margin: 15px 0 8px;
+}
+
+.review-area input,
+.review-area select,
+.review-area textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #bda58b;
+    border-radius: 5px;
+    background-color: #fffaf5;
+    color: #493629;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.review-area .btn {
+    border: none;
+    margin-top: 18px;
+}

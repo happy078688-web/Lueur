@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>結帳｜Lueur 微光</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=LXGW+WenKai+TC&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/cart.css">
+</head>
+
+<body id="top">
+
+    <script src="components/nav.js" data-root="../" data-current="cart.html"></script>
+
+
+    <main>
+
+        <div class="page-title">
+            <h1>結帳</h1>
+            <p>Checkout</p>
+        </div>
+
+        <div class="shop" id="checkout-area">
+
+            <div class="shop-left">
+
+                <h2>訂購人資料</h2>
+
+                <label for="name">姓名</label>
+                <input type="text" id="name" placeholder="">
+
+                <label for="phone">手機號碼</label>
+                <input type="text" id="phone" placeholder="0912345678" maxlength="10">
+
+                <label for="email">Email</label>
+                <input type="text" id="email" placeholder="name@example.com">
+
+                <h2>配送方式</h2>
+
+                <div class="choices">
+                    <label><input type="radio" name="delivery" id="home" checked onclick="changeOption()"> 宅配到府</label>
+                    <label><input type="radio" name="delivery" id="store" onclick="changeOption()"> 超商取貨</label>
+                </div>
+
+                <label for="address" id="address-label">收件地址</label>
+                <input type="text" id="address">
+
+                <h2>付款方式</h2>
+
+                <div class="choices">
+                    <label><input type="radio" name="payment" id="card" checked onclick="changeOption()"> 信用卡</label>
+                    <label><input type="radio" name="payment" id="atm" onclick="changeOption()"> ATM 轉帳</label>
+                    <label><input type="radio" name="payment" id="cash" onclick="changeOption()"> 貨到／取貨付款</label>
+                </div>
+
+                <div id="card-area">
+                    <p class="hint">課堂專題示範，請勿輸入真實卡號。測試卡號：4111111111111111</p>
+
+                <label for="card-number">卡號</label>
+                <input type="text" id="card-number" placeholder="16 碼數字" maxlength="16">
+
+                <label for="card-date">有效期限</label>
+                <input type="text" id="card-date" placeholder="MM/YY" maxlength="5">
+
+                <label for="card-code">安全碼</label>
+                <input type="text" id="card-code" placeholder="3 碼" maxlength="3">
+
+                </div>
+
+                <label for="note">訂單備註（選填）</label>
+                <textarea id="note" rows="3"></textarea>
+
+            </div>
+
+            <div class="summary">
+                <h2>訂單摘要</h2>
+                <div id="summary-list"></div>
+                <p class="row">商品小計 <span id="subtotal"></span></p>
+                <p class="row">運費 <span id="shipping"></span></p>
+                <p class="row total">應付金額 <span id="total"></span></p>
+                <button class="btn brown" onclick="submitOrder()">送出訂單</button>
+                <a href="cart.html">← 回購物車修改</a>
+            </div>
+
+        </div>
+
+        <div class="message" id="empty-area">
+            <h2>目前沒有可以結帳的商品</h2>
+            <a href="cart.html" class="btn green">回到購物車</a>
+        </div>
+
+        <div class="message" id="done-area">
+            <h2>訂單已送出</h2>
+            <p id="done-text"></p>
+            <a href="../index.html" class="btn green">回到首頁</a>
+        </div>
+
+    </main>
+
+    <script src="components/footer.js"></script>
+
+    <script src="../assets/js/home.js"></script>
+    <script src="../assets/js/cart.js"></script>
+    <script src="../assets/js/checkout.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,166 @@
+/* 客製頁專用樣式，配色沿用首頁 style.css */
+.custom-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 50px 0 80px;
+}
+
+.left-preview,
+.right-form {
+    width: 47%;
+}
+
+.img-box {
+    position: relative;
+}
+
+.img-box img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1402 / 1122;
+    object-fit: contain;
+    border-radius: 8px;
+    background-color: #dfcbb5;
+    display: block;
+}
+
+#words {
+    position: absolute;
+    top: 54%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: pre;
+    font-family: Georgia, serif;
+    color: #322114;
+}
+.label-note, #hint { font-size: 14px !important; margin: 8px 0; }
+#fontGroup { margin-top: 12px; }
+
+#summary {
+    margin: 15px 0;
+    line-height: 1.8;
+    color: #817264;
+}
+
+.price-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    background-color: #bdc5ac;
+    border-radius: 8px;
+}
+
+.price-num {
+    font-size: 28px;
+}
+
+.right-form h2 {
+    font-size: 30px;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
+}
+
+.step {
+    margin-bottom: 28px;
+}
+
+.step p {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.option-btn {
+    padding: 10px 20px;
+    border: 1px solid #bda58b;
+    border-radius: 5px;
+    background-color: #fff8ef;
+    color: #493629;
+    font-size: 15px;
+}
+
+.option-btn.selected {
+    background-color: #795438;
+    color: white;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 18px;
+    border: 1px solid #bda58b;
+    border-radius: 5px;
+    background-color: #fffaf5;
+    color: #493629;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.submit-row {
+    display: flex;
+    gap: 18px;
+}
+
+.submit-row .btn {
+    border: none;
+}
+
+/* 手機版：改成上下排列 */
+@media screen and (max-width: 900px) {
+    .custom-area {
+        flex-direction: column;
+    }
+
+    .left-preview,
+    .right-form {
+        width: 100%;
+    }
+
+    .right-form {
+        margin-top: 35px;
+    }
+}
+
+/* 選項介紹欄 */
+.info-box {
+    min-height: 60px;
+    margin-top: 12px;
+    padding: 12px 16px;
+    background-color: #f5ebe0;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* 香氣對照表 */
+.compare {
+    margin-bottom: 80px;
+    overflow-x: auto;
+}
+
+.compare h2 {
+    margin-bottom: 20px;
+}
+
+.compare table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #f5ebe0;
+}
+
+.compare th,
+.compare td {
+    padding: 12px;
+    border-bottom: 1px solid #d7c3af;
+    text-align: left;
+}
+
+.compare th {
+    background-color: #dec4a9;
+}

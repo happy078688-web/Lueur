@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>會員登入｜Lueur 微光</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=LXGW+WenKai+TC&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/login.css">
+
+</head>
+
+<body id="top">
+
+    <script src="components/nav.js" data-root="../" data-current="login.html"></script>
+
+
+    <main>
+
+        <section class="member">
+
+            <div class="member-photo">
+                <img id="memberImg" src="../assets/images/5.png" alt="香氛蠟燭">
+                <div class="member-photo-text">
+                    <h2 id="photoTitle">歡迎回來</h2>
+                    <p class="photo-english" id="photoEnglish">Welcome Home</p>
+                    <p id="photoText">點一盞燭光，回到熟悉的香氣裡。</p>
+                </div>
+            </div>
+
+            <div class="member-panel">
+
+                <div id="tabs">
+                    <button class="tab active" id="loginTab" onclick="showLogin()">會員登入</button>
+                    <button class="tab" id="registerTab" onclick="showRegister()">加入會員</button>
+                </div>
+
+                <p id="message"></p>
+
+                <div id="loginForm">
+                    <label for="loginEmail">電子信箱</label>
+                    <input type="email" id="loginEmail" placeholder="name@example.com">
+                    <label for="loginPassword">密碼</label>
+                    <div class="password-box">
+                        <input type="password" id="loginPassword" placeholder="請輸入密碼">
+                        <button class="text-button" onclick="togglePassword('loginPassword', this)">顯示</button>
+                    </div>
+                    <p><input type="checkbox" id="remember"> 記住我的電子信箱</p>
+                    <button class="btn brown submit" onclick="login()">登入</button>
+                    <a href="account.html#preview" class="btn green submit preview-link">預覽會員中心（免註冊）</a>
+                </div>
+
+                <div id="registerForm" style="display: none;">
+                    <label for="name">姓名</label>
+                    <input type="text" id="name" placeholder="請輸入姓名">
+                    <label for="email">電子信箱</label>
+                    <input type="email" id="email" placeholder="name@example.com">
+                    <label for="phone">手機號碼</label>
+                    <input type="tel" id="phone" placeholder="0912345678">
+                    <label for="password">密碼</label>
+                    <div class="password-box">
+                        <input type="password" id="password" placeholder="至少 8 個字元，需含英文與數字">
+                        <button class="text-button" onclick="togglePassword('password', this)">顯示</button>
+                    </div>
+                    <label for="confirm">確認密碼</label>
+                    <div class="password-box">
+                        <input type="password" id="confirm" placeholder="再輸入一次密碼">
+                        <button class="text-button" onclick="togglePassword('confirm', this)">顯示</button>
+                    </div>
+                    <p><input type="checkbox" id="news"> 我想收到新品與活動消息</p>
+                    <button class="btn green submit" onclick="register()">建立帳號</button>
+                </div>
+
+                <div id="welcome" style="display: none;">
+                    <h2 id="welcomeName"></h2>
+                    <p id="welcomeEmail"></p>
+                    <a href="account.html" class="btn brown">前往會員中心</a>
+                    <a href="products.html" class="btn brown">逛逛人氣商品</a>
+                    <a href="quiz.html" class="btn green">做香氛測驗</a>
+                    <br>
+                    <button class="text-button" onclick="logout()">登出</button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="components/footer.js"></script>
+
+    <script src="../assets/js/home.js"></script>
+    <script src="../assets/js/cart.js"></script>
+    <script src="../assets/js/login.js"></script>
+</body>
+
+</html>
