@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lueur 微光｜香氛蠟燭</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=LXGW+WenKai+TC&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body id="top">
+    <script src="pages/components/nav.js" data-root=""></script>
+
+
+    <main>
+
+        <section class="banner">
+           <img id="bannerImg" src="assets/images/banner/1.webp" alt="月落枕邊">
+            <div class="banner-text">
+                <h1 id="bannerTitle">月落枕邊</h1>
+                <p id="english">Moonlit Dreams</p>
+                <p id="scent">薰衣草 × 洋甘菊</p>
+                <p id="description">
+                    月光落在枕邊，晚風吹散白日未完的思緒。
+                </p>
+                <div class="banner-buttons">
+                    <a href="pages/products.html" class="btn brown">
+                        選購現成款
+                    </a>
+                    <a href="pages/custom.html" class="btn green">
+                        開始客製
+                    </a>
+                </div>
+            </div>
+            <button class="prev" onclick="changeSlide(-1)">
+                ❮
+            </button>
+            <button class="next" onclick="changeSlide(1)">
+                ❯
+            </button>
+            <div class="dots">
+                <button class="dot active" onclick="showSlide(0)" aria-label="第一張"></button>
+                <button class="dot" onclick="showSlide(1)" aria-label="第二張"></button>
+                <button class="dot" onclick="showSlide(2)" aria-label="第三張"></button>
+                <button class="dot" onclick="showSlide(3)" aria-label="第四張"></button>
+                <button class="dot" onclick="showSlide(4)" aria-label="第五張"></button>
+                <button class="dot" onclick="showSlide(5)" aria-label="第六張"></button>
+            </div>
+        </section>
+
+        <section class="quiz">
+            <p>循著香氣，尋找與你相似的片刻。</p>
+            <a href="pages/quiz.html" class="btn green">
+                開始香氛測驗 →
+            </a>
+        </section>
+
+        <section class="products" id="products">
+            <div class="section-title">
+                <h2>人氣商品</h2>
+                <a href="pages/products.html">查看全部 →</a>
+            </div>
+            <div class="product-list">
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <a href="pages/product.html?id=1">
+                            <img src="assets/images/1.webp" alt="月落枕邊">
+                        </a>
+                        <button class="heart" value="1" onclick="favorite(1)" aria-label="收藏月落枕邊">♡</button>
+                    </div>
+                    <div class="product-info">
+                        <h3>月落枕邊</h3>
+                        <span>NT$ 580</span>
+                    </div>
+                    <p class="product-english">Moonlit Dreams</p>
+                    <p class="product-scent">薰衣草 × 洋甘菊</p>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <a href="pages/product.html?id=2">
+                            <img src="assets/images/2.png" alt="晨光初沏">
+                        </a>
+                        <button class="heart" value="2" onclick="favorite(2)" aria-label="收藏晨光初沏">♡</button>
+                    </div>
+                    <div class="product-info">
+                        <h3>晨光初沏</h3>
+                        <span>NT$ 580</span>
+                    </div>
+                    <p class="product-english">Morning Brew</p>
+                    <p class="product-scent">柑橘 × 綠茶</p>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <a href="pages/product.html?id=6">
+                            <img src="assets/images/6.png" alt="浮光白茶">
+                        </a>
+                        <button class="heart" value="6" onclick="favorite(6)" aria-label="收藏浮光白茶">♡</button>
+                    </div>
+                    <div class="product-info">
+                        <h3>浮光白茶</h3>
+                        <span>NT$ 580</span>
+                    </div>
+                    <p class="product-english">Sea of Light</p>
+                    <p class="product-scent">海鹽 × 白茶</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <div class="about-image">
+                <img src="assets/images/logo.webp" alt="Lueur 微光">
+            </div>
+            <div class="about-text">
+                <h2>關於 Lueur 微光</h2>
+                <h3>讓香氣有了形狀，讓微光有了溫度。</h3>
+                <p>
+                    我們喜歡生活裡那些容易被忽略的片刻。
+                    清晨灑進窗邊的陽光、雨後微涼的空氣，
+                    或是夜晚留給自己的一盞燈。
+                </p>
+                <p>
+                    Lueur 微光將這些日常收藏在香氣裡，
+                    讓每一次點燃，都能遇見一段熟悉而溫柔的時光。
+                </p>
+                <a href="pages/products.html" class="btn brown">
+                    走進微光 →
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script src="pages/components/footer.js"></script>
+
+    <script src="assets/js/home.js"></script>
+    <script src="assets/js/cart.js"></script>
+</body>
+</html>
