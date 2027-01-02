@@ -210,6 +210,54 @@ main {
     border-radius: 8px;
 }
 
+/* 作品 */
+
+.works {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2%;
+}
+
+.work {
+    width: 49%;
+    margin-bottom: 30px;
+    line-height: 1.9;
+}
+
+.work-image {
+    position: relative;
+    container-type: inline-size;
+    margin-bottom: 10px;
+}
+
+.work-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1402 / 1122;
+    object-fit: contain;
+    border-radius: 8px;
+    background-color: #dfcbb5;
+}
+
+.work-image span {
+    position: absolute;
+    top: 54%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: pre;
+    line-height: normal;
+    color: #322114;
+}
+
+.work h3 {
+    margin-bottom: 0;
+}
+
+.work-date {
+    font-size: 14px;
+    color: #817264;
+}
+
 
 /* 手機版面 */
 
@@ -255,4 +303,137 @@ main {
     .favorite {
         width: 49%;
     }
+}
+
+@media screen and (max-width: 600px) {
+
+    .work {
+        width: 100%;
+    }
+}
+
+/* ========== 我的訂單 ========== */
+.order-filter {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #d7c3af;
+}
+
+.filter {
+    flex: 1;
+    padding: 12px 4px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: #493629;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.filter.active {
+    border-bottom-color: #795438;
+    font-weight: 700;
+}
+
+.badge {
+    float: right;
+    padding: 0 10px;
+    border-radius: 12px;
+    background-color: #bdc5ac;
+    font-size: 14px;
+}
+
+/* 進度線：每個步驟一個圓點，中間用線連起來 */
+.progress {
+    display: flex;
+    list-style: none;
+    margin: 15px 0;
+}
+
+.progress li {
+    position: relative;
+    flex: 1;
+    padding-top: 22px;
+    text-align: center;
+    font-size: 13px;
+    color: #a4978a;
+}
+
+.progress li::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    border-radius: 50%;
+    background-color: #d7c3af;
+    z-index: 1;
+}
+
+.progress li::after {
+    content: "";
+    position: absolute;
+    top: 9px;
+    right: 50%;
+    width: 100%;
+    height: 3px;
+    background-color: #d7c3af;
+}
+
+.progress li:first-child::after {
+    display: none;
+}
+
+.progress li.done {
+    color: #493629;
+    font-weight: 600;
+}
+
+.progress li.done::before,
+.progress li.done::after {
+    background-color: #795438;
+}
+
+summary {
+    cursor: pointer;
+    padding: 8px 0;
+    color: #795438;
+    font-weight: 600;
+}
+
+.order-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #ecddcd;
+}
+
+.order-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.order-item p {
+    flex: 1;
+}
+
+.order .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.order .row span {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.order .pay {
+    font-size: 19px;
+    font-weight: 700;
 }

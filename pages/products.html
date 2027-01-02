@@ -20,12 +20,20 @@
                 <h2>商品選購</h2>
                 <a href="#price">查看價目表 ↓</a>
             </div>
-            <div class="product-list shop-list">
+            <p class="promo">優惠活動：兩件 NT$ 1100・三件 NT$ 1500・三件免運</p>
+
+            <div class="view-bar">
+                <button class="view-btn active" onclick="changeView(false)">大圖瀏覽</button>
+                <button class="view-btn" onclick="changeView(true)">小格瀏覽</button>
+            </div>
+
+            <div class="product-list shop-list" id="shopList">
                 <div class="product-card">
                     <div class="product-image">
                         <a href="product.html?id=1">
                             <img src="../assets/images/1.webp" alt="月落枕邊">
                         </a>
+                        <button class="quick-buy" onclick="buyProduct(1, 1)">直接購買</button>
                         <button class="heart" value="1" onclick="favorite(1)" aria-label="收藏月落枕邊">♡</button>
                     </div>
                     <div class="product-info">
@@ -43,6 +51,7 @@
                         <a href="product.html?id=2">
                             <img src="../assets/images/2.png" alt="晨光初沏">
                         </a>
+                        <button class="quick-buy" onclick="buyProduct(2, 1)">直接購買</button>
                         <button class="heart" value="2" onclick="favorite(2)" aria-label="收藏晨光初沏">♡</button>
                     </div>
                     <div class="product-info">
@@ -60,6 +69,7 @@
                         <a href="product.html?id=3">
                             <img src="../assets/images/3.png" alt="雨落深林">
                         </a>
+                        <button class="quick-buy" onclick="buyProduct(3, 1)">直接購買</button>
                         <button class="heart" value="3" onclick="favorite(3)" aria-label="收藏雨落深林">♡</button>
                     </div>
                     <div class="product-info">
@@ -77,6 +87,7 @@
                         <a href="product.html?id=4">
                             <img src="../assets/images/4.png" alt="暮色玫瑰">
                         </a>
+                        <button class="quick-buy" onclick="buyProduct(4, 1)">直接購買</button>
                         <button class="heart" value="4" onclick="favorite(4)" aria-label="收藏暮色玫瑰">♡</button>
                     </div>
                     <div class="product-info">
@@ -94,6 +105,7 @@
                         <a href="product.html?id=5">
                             <img src="../assets/images/5.png" alt="暖陽未央">
                         </a>
+                        <button class="quick-buy" onclick="buyProduct(5, 1)">直接購買</button>
                         <button class="heart" value="5" onclick="favorite(5)" aria-label="收藏暖陽未央">♡</button>
                     </div>
                     <div class="product-info">
@@ -111,6 +123,7 @@
                         <a href="product.html?id=6">
                             <img src="../assets/images/6.png" alt="浮光白茶">
                         </a>
+                        <button class="quick-buy" onclick="buyProduct(6, 1)">直接購買</button>
                         <button class="heart" value="6" onclick="favorite(6)" aria-label="收藏浮光白茶">♡</button>
                     </div>
                     <div class="product-info">
@@ -122,6 +135,12 @@
                     <p class="card-score" id="score6"></p>
                     <a href="product.html?id=6" class="btn brown">查看商品細節</a>
                 </div>
+            </div>
+
+            <div class="pager" id="pager">
+                <button onclick="showPageNumber(1)">上一頁</button>
+                <span id="pageText">1 / 2</span>
+                <button onclick="showPageNumber(2)">下一頁</button>
             </div>
         </section>
 
@@ -135,42 +154,49 @@
                     <th>香調</th>
                     <th>容量</th>
                     <th>價格</th>
+                    <th>購買</th>
                 </tr>
                 <tr>
                     <td><a href="product.html?id=1">月落枕邊</a></td>
                     <td>薰衣草 × 洋甘菊</td>
                     <td>150g</td>
                     <td>NT$ 580</td>
+                    <td><button class="table-buy" onclick="buyProduct(1, 1)">直接購買</button></td>
                 </tr>
                 <tr>
                     <td><a href="product.html?id=2">晨光初沏</a></td>
                     <td>柑橘 × 綠茶</td>
                     <td>150g</td>
                     <td>NT$ 580</td>
+                    <td><button class="table-buy" onclick="buyProduct(2, 1)">直接購買</button></td>
                 </tr>
                 <tr>
                     <td><a href="product.html?id=3">雨落深林</a></td>
                     <td>雪松 × 檀木</td>
                     <td>150g</td>
                     <td>NT$ 580</td>
+                    <td><button class="table-buy" onclick="buyProduct(3, 1)">直接購買</button></td>
                 </tr>
                 <tr>
                     <td><a href="product.html?id=4">暮色玫瑰</a></td>
                     <td>玫瑰 × 白麝香</td>
                     <td>150g</td>
                     <td>NT$ 580</td>
+                    <td><button class="table-buy" onclick="buyProduct(4, 1)">直接購買</button></td>
                 </tr>
                 <tr>
                     <td><a href="product.html?id=5">暖陽未央</a></td>
                     <td>香草 × 奶茶</td>
                     <td>150g</td>
                     <td>NT$ 580</td>
+                    <td><button class="table-buy" onclick="buyProduct(5, 1)">直接購買</button></td>
                 </tr>
                 <tr>
                     <td><a href="product.html?id=6">浮光白茶</a></td>
                     <td>海鹽 × 白茶</td>
                     <td>150g</td>
                     <td>NT$ 580</td>
+                    <td><button class="table-buy" onclick="buyProduct(6, 1)">直接購買</button></td>
                 </tr>
             </table>
         </section>
@@ -181,6 +207,8 @@
 
     <script src="../assets/js/home.js"></script>
     <script src="../assets/js/cart.js"></script>
+    <script src="../assets/js/popup.js" data-root="../"></script>
     <script src="../assets/js/reviews.js"></script>
+    <script src="../assets/js/view.js"></script>
 </body>
 </html>

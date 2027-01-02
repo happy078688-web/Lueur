@@ -1,5 +1,8 @@
 let price = 580;
-let freeShip = 1500;
+// 優惠活動（只適用現成商品），要改價格改這裡就好
+let promoTwo = 1100;   // 任兩件
+let promoThree = 1500; // 任三件
+let freeCount = 3;     // 滿三件免運
 
 let cart = [];
 let customList = [];
@@ -25,15 +28,46 @@ function showCount() {
     $("cart-count").innerText = count;
 }
 
-function getSubtotal() {
+function getSubtotal(qty = cart, customs = customList) {
     let sum = 0;
-    for (let n of cart) sum += n * price;
-    for (let c of customList) sum += c.price;
+    for (let n of qty) sum += n * price;
+    for (let c of customs) sum += c.price;
     return sum;
+}
+
+// 全部有幾件（現成商品 + 客製蠟燭）
+function getCount(qty = cart, customs = customList) {
+    let count = customs.length;
+    for (let n of qty) count += n;
+    return count;
+}
+
+// 折扣：每 3 件算 1500，剩 2 件算 1100，剩 1 件照原價
+function getDiscount(qty = cart) {
+    let n = 0;
+    for (let q of qty) n += q;
+
+    let sale = Math.floor(n / 3) * promoThree;
+    if (n % 3 == 2) sale += promoTwo;
+    if (n % 3 == 1) sale += price;
+
+    return n * price - sale;
 }
 
 function addToCart(id) {
     changeQty(id - 1, 1);
+}
+
+// 直接結帳：只結這次選的商品，不會動到購物車
+function goCheckout(qty, customs) {
+    sessionStorage.setItem("lueurBuyNow", JSON.stringify({ qty, customs }));
+    location.href = "checkout.html?buy=now";
+}
+
+function buyProduct(id, n) {
+    let qty = [0, 0, 0, 0, 0, 0];
+    qty[id - 1] = n;
+    goCheckout(qty, []);
 }
 
 function changeQty(i, n) {
@@ -96,7 +130,10 @@ function showCart() {
                     </div>
                     <h3>${titles[i]}</h3>
                     <p>NT$ ${price}</p>
-                    <button class="btn green" onclick="addToCart(${i + 1})">加入購物車</button>
+                    <div class="buy-row">
+                        <button class="btn green" onclick="addToCart(${i + 1})">加入購物車</button>
+                        <button class="btn dark" onclick="buyProduct(${i + 1}, 1)">直接結帳</button>
+                    </div>
                 </div>`;
             moreCount++;
         }
@@ -121,14 +158,19 @@ function showCart() {
     $("empty-area").style.display = html ? "none" : "block";
 
     let subtotal = getSubtotal();
-    $("subtotal").innerText = "NT$ " + subtotal;
+    let discount = getDiscount();
+    let count = getCount();
 
-    if (subtotal >= freeShip) {
-        $("free-text").innerText = "已達免運門檻！";
+    $("subtotal").innerText = "NT$ " + subtotal;
+    $("discount").innerText = "－NT$ " + discount;
+    $("after").innerText = "NT$ " + (subtotal - discount);
+
+    if (count >= freeCount) {
+        $("free-text").innerText = "已達三件免運！";
         $("bar-fill").style.width = "100%";
     } else {
-        $("free-text").innerText = "再買 NT$ " + (freeShip - subtotal) + " 就免運費";
-        $("bar-fill").style.width = subtotal / freeShip * 100 + "%";
+        $("free-text").innerText = "再買 " + (freeCount - count) + " 件就免運費";
+        $("bar-fill").style.width = count / freeCount * 100 + "%";
     }
 }
 

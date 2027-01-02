@@ -48,13 +48,42 @@ function saveWork() {
         return;
     }
 
-    let work = $("summary").innerText +
-        "／標籤：" + words.innerText +
-        "／字體：" + getSelected("fontGroup").innerText +
-        "／NT$ " + $("totalPrice").innerText;
+    // 有登入就存到會員名下，沒登入先存在 guest，登入後會自動移過去
+    let email = localStorage.getItem("lueurUser");
+    let owner = email || "guest";
 
-    localStorage.setItem("lueurWork", work);
-    alert("作品已儲存：\n" + work);
+    let works = loadData("lueurWorks", {});
+    works[owner] ??= [];
+    works[owner].unshift({
+        image: cup.getAttribute("src"),
+        cup: cup.alt,
+        text: words.textContent,
+        // 文字大小佔圖片寬度的百分比，會員中心才能照比例顯示
+        textSize: parseFloat(words.style.fontSize) / cup.width * 100,
+        font: getSelected("fontGroup").innerText,
+        scent: getSelected("group1").innerText,
+        match: getSelected("group2").innerText,
+        size: getSelected("group5").innerText,
+        price: Number($("totalPrice").innerText),
+        date: getToday()
+    });
+    saveData("lueurWorks", works);
+
+    if (email) {
+        if (confirm("作品已儲存！要前往「我的作品」查看嗎？")) location.href = "account.html#works";
+    } else {
+        if (confirm("作品已儲存！登入後就能在會員中心的「我的作品」查看，要前往登入嗎？")) location.href = "login.html";
+    }
+}
+
+function getCustomItem() {
+    return {
+        detail: $("summary").innerText +
+            "／標籤：" + (words.textContent.trim() || "無") +
+            "／字體：" + getSelected("fontGroup").innerText,
+        image: cup.getAttribute("src"),
+        price: Number($("totalPrice").innerText)
+    };
 }
 
 function addCart() {
@@ -63,14 +92,17 @@ function addCart() {
         return;
     }
 
-    addCustom({
-        detail: $("summary").innerText +
-            "／標籤：" + (words.textContent.trim() || "無") +
-            "／字體：" + getSelected("fontGroup").innerText,
-        image: cup.getAttribute("src"),
-        price: Number($("totalPrice").innerText)
-    });
+    addCustom(getCustomItem());
     alert("已將客製蠟燭加入購物車");
+}
+
+function buyNow() {
+    if (hint.textContent) {
+        alert("請先修正標籤文字");
+        return;
+    }
+
+    goCheckout([0, 0, 0, 0, 0, 0], [getCustomItem()]);
 }
 
 function changeCup(n) {

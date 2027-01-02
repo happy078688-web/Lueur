@@ -194,6 +194,25 @@ main {
     background-color: #59664b;
 }
 
+.dark {
+    background-color: #493629;
+}
+
+.dark:hover {
+    background-color: #2f2118;
+}
+
+/* 加入購物車、直接結帳等並排按鈕 */
+.buy-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.buy-row .btn {
+    border: none;
+}
+
 .brown:hover {
     background-color: #5f402b;
 }
@@ -891,6 +910,54 @@ header [aria-current] {
 }
 
 /* 導覽列的購物車數量 */
+/* ========== 優惠彈窗 ========== */
+.popup {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    background-color: rgba(40, 25, 15, 0.65);
+    z-index: 100;
+}
+
+.popup-box {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    max-height: 100%;
+    overflow-y: auto;
+    padding-bottom: 22px;
+    border-radius: 12px;
+    background-color: #fff8ef;
+    text-align: center;
+    line-height: 1.9;
+}
+
+.popup-box img {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.popup-box .btn {
+    margin-top: 12px;
+}
+
+.popup-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background-color: #fff8ef;
+    color: #493629;
+    font-size: 20px;
+}
+
 #cart-count {
     background-color: #795438;
     color: white;

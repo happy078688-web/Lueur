@@ -31,4 +31,8 @@ function addCart() {
     alert("已將「" + titles[current] + "」" + quantity + " 個加入購物車");
 }
 
+function buyNow() {
+    buyProduct(current + 1, quantity);
+}
+
 showProduct();

@@ -40,9 +40,13 @@
                     <button onclick="changeQuantity(1)" aria-label="增加數量">＋</button>
                 </div>
 
+                <p class="promo">優惠：兩件 NT$ 1100、三件 NT$ 1500，三件免運（折扣於購物車與結帳計算）</p>
                 <p class="total">小計：NT$ <span id="total">580</span></p>
 
-                <button class="btn brown" onclick="addCart()">加入購物車</button>
+                <div class="buy-row">
+                    <button class="btn brown" onclick="addCart()">加入購物車</button>
+                    <button class="btn dark" onclick="buyNow()">直接結帳</button>
+                </div>
 
                 <h3>使用提醒</h3>
                 <ul>
@@ -89,6 +93,7 @@
 
     <script src="../assets/js/home.js"></script>
     <script src="../assets/js/cart.js"></script>
+    <script src="../assets/js/popup.js" data-root="../"></script>
     <script src="../assets/js/shop.js"></script>
     <script src="../assets/js/reviews.js"></script>
 </body>

@@ -187,3 +187,153 @@ th {
     border: none;
     margin-top: 18px;
 }
+
+/* ========== 優惠與直接購買 ========== */
+.promo {
+    margin: 0 0 18px;
+    padding: 10px 15px;
+    border-radius: 6px;
+    background-color: #bdc5ac;
+    font-size: 15px;
+}
+
+/* 滑鼠移到圖片上才出現 */
+.quick-buy {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    padding: 9px 22px;
+    border: none;
+    border-radius: 20px;
+    background-color: #493629;
+    color: white;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.product-image:hover .quick-buy,
+.product-image:focus-within .quick-buy {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* 手機、平板沒有滑鼠，按鈕直接顯示 */
+@media (hover: none) {
+    .quick-buy {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+.table-buy {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 5px;
+    background-color: #795438;
+    color: white;
+    white-space: nowrap;
+}
+
+/* ========== 小格瀏覽 ========== */
+.view-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 8px 0;
+}
+
+.view-btn,
+.pager button {
+    padding: 8px 18px;
+    border: 1px solid #bda58b;
+    border-radius: 5px;
+    background-color: #fff8ef;
+    color: #493629;
+}
+
+.view-btn.active {
+    background-color: #795438;
+    color: white;
+}
+
+.shop-list.small {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.shop-list.small .product-card {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.shop-list.small .product-image img {
+    height: 32vh;
+    aspect-ratio: auto;
+}
+
+.shop-list.small .product-info {
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+.shop-list.small h3 {
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.shop-list.small .product-info span {
+    font-size: 14px;
+}
+
+.shop-list.small .product-english,
+.shop-list.small .product-scent,
+.shop-list.small .card-score,
+.shop-list.small .btn {
+    display: none;
+}
+
+.pager {
+    display: none;
+}
+
+@media screen and (max-width: 900px) {
+    /* 手機：2 x 2，一頁四件 */
+    .shop-list.small {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .shop-list.small .product-image img {
+        height: 22vh;
+    }
+
+    .shop-list.small .other-page {
+        display: none;
+    }
+
+    .shop-list.small .quick-buy {
+        padding: 6px 14px;
+        font-size: 13px;
+    }
+
+    .pager.small {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 18px;
+        margin-top: 12px;
+    }
+
+    /* 價目表欄位太多，手機只留名稱、價格、購買 */
+    .price th:nth-child(2),
+    .price td:nth-child(2),
+    .price th:nth-child(3),
+    .price td:nth-child(3) {
+        display: none;
+    }
+}
